@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alrect — Portofolio</title>
+<meta name="description" content="Alrect (Lightvela): produk digital yang dibangun serius dan dirilis cepat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#eaf0ff; --ink-2:#b9c3e0; --ink-3:#8b96bd;
+  --glass:rgba(255,255,255,.07); --glass-2:rgba(255,255,255,.11);
+  --edge:rgba(255,255,255,.16); --edge-hi:rgba(255,255,255,.45);
+  --a1:#5b8def; --a2:#9b6cf3; --a3:#3ed6c0;
+  --bg:#0b0f1e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font:16px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg);color:var(--ink);overflow-x:clip;min-height:100vh;
+}
+/* latar cair: 3 blob bergerak pelan, transform saja */
+.sea{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform}
+.b1{width:56vmax;height:56vmax;left:-18vmax;top:-14vmax;background:radial-gradient(circle at 35% 35%, #274bcc, transparent 70%);animation:drift1 26s ease-in-out infinite alternate}
+.b2{width:46vmax;height:46vmax;right:-14vmax;top:18vh;background:radial-gradient(circle at 60% 40%, #7a3fe0, transparent 70%);animation:drift2 32s ease-in-out infinite alternate}
+.b3{width:40vmax;height:40vmax;left:12vw;bottom:-16vmax;background:radial-gradient(circle at 50% 50%, #0f8f80, transparent 70%);animation:drift3 38s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(9vmax,6vmax) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-7vmax,9vmax) scale(.92)}}
+@keyframes drift3{to{transform:translate(6vmax,-8vmax) scale(1.08)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:3px solid var(--a3);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#111;padding:8px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+
+/* dock nav */
+.dock{
+  position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;
+  display:flex;gap:4px;padding:6px;border-radius:999px;
+  background:rgba(14,18,36,.66);border:1px solid var(--edge);
+  backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:0 12px 40px rgba(0,0,0,.45), inset 0 1px 0 var(--edge-hi);
+}
+.dock a{
+  text-decoration:none;font-size:.86rem;font-weight:600;color:var(--ink-2);
+  padding:8px 14px;border-radius:999px;transition:transform .18s ease,background .18s ease,color .18s ease}
+.dock a:hover,.dock a[aria-current=true]{background:var(--glass-2);color:var(--ink);transform:translateY(-3px)}
+
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+
+/* hero */
+.hero{padding:120px 0 90px;position:relative}
+.lens{
+  position:absolute;top:64px;right:4%;width:150px;height:150px;border-radius:50%;z-index:-0;
+  border:1px solid var(--edge);
+  background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.35), rgba(255,255,255,.06) 42%, rgba(91,141,239,.25) 75%, rgba(155,108,243,.35));
+  box-shadow:inset 0 2px 14px rgba(255,255,255,.28), inset 0 -18px 30px rgba(62,214,192,.18), 0 24px 60px rgba(62,120,239,.25);
+}
+.hero h1{
+  font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.06;font-weight:800;letter-spacing:-.03em;
+  max-width:15ch;margin:0 0 20px}
+.hero h1 .wet{
+  background:linear-gradient(105deg,var(--a1) 10%,var(--a3) 45%,var(--a2) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--ink-2);max-width:52ch;margin:0 0 28px;font-size:1.08rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-block;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06)),var(--glass-2);
+  border:1px solid var(--edge);color:var(--ink);
+  box-shadow:inset 0 1px 0 var(--edge-hi),0 8px 24px rgba(0,0,0,.3);
+  transition:transform .16s ease,box-shadow .16s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--edge-hi),0 14px 32px rgba(91,141,239,.3)}
+.btn.solid{background:linear-gradient(180deg,#6d9af2,#4a77e0);border-color:rgba(255,255,255,.35);color:#fff}
+.meta-row{display:flex;gap:26px;flex-wrap:wrap;margin-top:36px;color:var(--ink-3);font-size:.9rem}
+.meta-row b{display:block;color:var(--ink);font-size:1rem;font-weight:600}
+
+section{padding:64px 0}
+h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--ink-3);margin:0 0 34px}
+
+/* panel kaca */
+.panel{
+  background:var(--glass);border:1px solid var(--edge);border-radius:20px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 18px 50px rgba(0,0,0,.35);
+}
+
+/* karya: panel bertumpuk beda lebar, bukan kartu seragam */
+.work{display:flex;flex-direction:column;gap:18px}
+.item{display:flex;gap:22px;align-items:baseline;padding:24px 26px;text-decoration:none}
+.item:hover{background:var(--glass-2)}
+.item:nth-child(2){margin-left:5%}
+.item:nth-child(3){margin-right:8%}
+.item:nth-child(4){margin-left:9%}
+.item .yr{font-size:.8rem;color:var(--ink-3);white-space:nowrap;font-weight:600}
+.item .nm{font-size:1.15rem;font-weight:800;letter-spacing:-.01em;margin:0 0 4px}
+.item .ds{color:var(--ink-2);margin:0;font-size:.95rem}
+.item .tag{margin-left:auto;font-size:.75rem;color:var(--ink-3);white-space:nowrap;border:1px solid var(--edge);padding:3px 10px;border-radius:999px}
+.item:hover .nm{color:var(--a3)}
+
+/* prinsip: tiga lensa beda ukuran */
+.prinsip{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.prinsip .panel{padding:24px 26px}
+.prinsip .panel:nth-child(3){grid-column:1/-1}
+.prinsip h3{margin:0 0 6px;font-size:1.05rem}
+.prinsip p{margin:0;color:var(--ink-2);font-size:.95rem}
+
+/* kontak */
+.kontak{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer{padding:40px 0 110px;color:var(--ink-3);font-size:.85rem}
+footer a{color:var(--ink-2)}
+
+@media (max-width:700px){
+  .hero{padding:90px 0 60px}
+  .lens{width:96px;height:96px;right:2%;top:40px}
+  .item{flex-wrap:wrap;gap:8px}
+  .item:nth-child(n){margin-left:0;margin-right:0}
+  .item .tag{margin-left:0}
+  .prinsip{grid-template-columns:1fr}
+  .dock{max-width:calc(100vw - 16px);overflow-x:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .blob{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#utama">Langsung ke isi</a>
+<div class="sea" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="dock" aria-label="Navigasi utama">
+  <a href="#utama" aria-current="true">Mulai</a>
+  <a href="#karya">Karya</a>
+  <a href="#prinsip">Prinsip</a>
+  <a href="#kontak">Kontak</a>
+</nav>
+
+<main class="wrap" id="utama">
+  <header class="hero">
+    <div class="lens" aria-hidden="true"></div>
+    <h1>Alrect. Produk digital yang <span class="wet">dibangun serius</span>, dirilis cepat.</h1>
+    <p class="lead">Satu orang di balik Lightvela. Membangun asisten AI, storefront, dan alat web — dari ide sampai hidup di internet, tanpa menunggu orang lain.</p>
+    <div class="cta">
+      <a class="btn solid" href="#karya">Lihat karya</a>
+      <a class="btn" href="https://wa.me/6282192401340?text=Halo%20Alrect%2C%20saya%20lihat%20portofolio%20lu.%20Boleh%20ngobrol%3F" rel="noopener">Ngobrol via WhatsApp</a>
+    </div>
+    <div class="meta-row">
+      <span><b>2023 — sekarang</b>Lightvela</span>
+      <span><b>4</b>produk rilis</span>
+      <span><b>Terbuka untuk</b>kolaborasi &amp; proyek</span>
+    </div>
+  </header>
+
+  <section id="karya" aria-labelledby="h-karya">
+    <h2 id="h-karya">Karya terpilih</h2>
+    <p class="sub">Semuanya hidup, bukan konsep.</p>
+    <div class="work">
+      <a class="item panel" href="https://alrect-store-site-alrxfdev.vercel.app" rel="noopener">
+        <span class="yr">2025</span>
+        <span><p class="nm">Alrect Store</p><p class="ds">Storefront privat untuk produk digital — katalog sampai alur pembelian, dikerjakan end-to-end sendiri.</p></span>
+        <span class="tag">E-commerce · privat</span>
+      </a>
+      <a class="item panel" href="https://berux-site-alrxfdev.vercel.app" rel="noopener">
+        <span class="yr">2025</span>
+        <span><p class="nm">BeruX [ PLUTO ]</p><p class="ds">Asisten AI di WhatsApp: riset, coding, dokumen, pengingat — semuanya lewat satu percakapan.</p></span>
+        <span class="tag">AI agent · publik</span>
+      </a>
+      <a class="item panel" href="#karya">
+        <span class="yr">2025</span>
+        <span><p class="nm">Catur Arena</p><p class="ds">Arena catur untuk main cepat dan kompetitif. Dibuat karena catur satu-satunya game yang nggak pernah selesai.</p></span>
+        <span class="tag">Game · privat</span>
+      </a>
+      <a class="item panel" href="https://github.com/alrxf-dev" rel="noopener">
+        <span class="yr">2024+</span>
+        <span><p class="nm">Open Source</p><p class="ds">Kode dan eksperimen yang dibagikan terbuka di GitHub.</p></span>
+        <span class="tag">Publik</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="prinsip" aria-labelledby="h-prinsip">
+    <h2 id="h-prinsip">Cara kerja</h2>
+    <p class="sub">Tiga hal yang gue pegang di tiap proyek.</p>
+    <div class="prinsip">
+      <div class="panel"><h3>Ship dulu, sempurnakan nanti</h3><p>Produk yang dirilis versi satu mengalahkan rencana versi sembilan. Rilis cepat, evaluasi nyata, iterasi.</p></div>
+      <div class="panel"><h3>Detail yang terasa</h3><p>Performa, aksesibilitas, dan teks yang gak cringe — bagian yang gak kelihatan tapi langsung ke rasain.</p></div>
+      <div class="panel"><h3>Bagikan yang berhasil</h3><p>Yang terbukti jalan dibagikan terbuka: repo, tulisan, dan eksperimen di GitHub.</p></div>
+    </div>
+  </section>
+
+  <section id="kontak" aria-labelledby="h-kontak">
+    <h2 id="h-kontak">Punya ide yang perlu dibangun?</h2>
+    <p class="sub">Ceritakan singkat; balasannya cepat dan to the point.</p>
+    <div class="kontak">
+      <a class="btn solid" href="https://wa.me/6282192401340?text=Halo%20Alrect%2C%20gue%20ada%20ide%20proyek..." rel="noopener">WhatsApp</a>
+      <a class="btn" href="https://github.com/alrxf-dev" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Alrect · Lightvela — dibangun sendiri, tanpa template.</p>
+  </footer>
+</main>
+</body>
+</html>
